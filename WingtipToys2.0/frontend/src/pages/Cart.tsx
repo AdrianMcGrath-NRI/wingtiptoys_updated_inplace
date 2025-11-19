@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
-import { Card, Button, Table, Form, Spinner } from 'react-bootstrap';
-import { useCart } from '../contexts/CartContext';
+import { Link } from "react-router-dom";
+import { Card, Button, Table, Form, Spinner } from "react-bootstrap";
+import { useCart } from "../contexts/CartContext";
 
 const Cart = () => {
   const { cart, isLoading, updateQuantity, removeItem } = useCart();
@@ -10,7 +10,7 @@ const Cart = () => {
     try {
       await updateQuantity(itemId, quantity);
     } catch (error) {
-      console.error('Failed to update quantity:', error);
+      console.error("Failed to update quantity:", error);
     }
   };
 
@@ -18,7 +18,7 @@ const Cart = () => {
     try {
       await removeItem(itemId);
     } catch (error) {
-      console.error('Failed to remove item:', error);
+      console.error("Failed to remove item:", error);
     }
   };
 
@@ -66,9 +66,14 @@ const Cart = () => {
                   <td>
                     <div className="d-flex align-items-center">
                       <img
-                        src={item.imagePath || '/placeholder.png'}
+                        src={item.imagePath || "/placeholder.png"}
                         alt={item.productName}
-                        style={{ width: '60px', height: '60px', objectFit: 'cover', marginRight: '10px' }}
+                        style={{
+                          width: "60px",
+                          height: "60px",
+                          objectFit: "cover",
+                          marginRight: "10px",
+                        }}
                       />
                       <Link to={`/products/${item.productId}`}>
                         {item.productName}
@@ -81,8 +86,13 @@ const Cart = () => {
                       type="number"
                       min="1"
                       value={item.quantity}
-                      onChange={(e) => handleQuantityChange(item.itemId, Number(e.target.value))}
-                      style={{ width: '80px' }}
+                      onChange={(e) =>
+                        handleQuantityChange(
+                          item.itemId,
+                          Number(e.target.value)
+                        )
+                      }
+                      style={{ width: "80px" }}
                     />
                   </td>
                   <td>${item.total.toFixed(2)}</td>

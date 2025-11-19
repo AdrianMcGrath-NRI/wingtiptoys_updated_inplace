@@ -1,7 +1,7 @@
-import { Outlet, Link, useNavigate } from 'react-router-dom';
-import { Container, Navbar, Nav, Badge, Button } from 'react-bootstrap';
-import { useAuth } from '../contexts/AuthContext';
-import { useCart } from '../contexts/CartContext';
+import { Outlet, Link, useNavigate } from "react-router-dom";
+import { Container, Navbar, Nav, Badge, Button } from "react-bootstrap";
+import { useAuth } from "../contexts/AuthContext";
+import { useCart } from "../contexts/CartContext";
 
 const Layout = () => {
   const { user, isAuthenticated, logout, isAdmin } = useAuth();
@@ -10,7 +10,7 @@ const Layout = () => {
 
   const handleLogout = async () => {
     await logout();
-    navigate('/');
+    navigate("/");
   };
 
   return (
@@ -39,16 +39,16 @@ const Layout = () => {
               <Nav.Link as={Link} to="/cart" className="position-relative">
                 <i className="bi bi-cart"></i> Cart
                 {cart && cart.itemCount > 0 && (
-                  <Badge 
-                    bg="danger" 
-                    pill 
+                  <Badge
+                    bg="danger"
+                    pill
                     className="position-absolute top-0 start-100 translate-middle"
                   >
                     {cart.itemCount}
                   </Badge>
                 )}
               </Nav.Link>
-              
+
               {isAuthenticated ? (
                 <>
                   <Nav.Link as={Link} to="/orders">
@@ -57,7 +57,12 @@ const Layout = () => {
                   <Nav.Link as={Link} to="/profile">
                     {user?.firstName || user?.email}
                   </Nav.Link>
-                  <Button variant="outline-light" size="sm" onClick={handleLogout} className="ms-2">
+                  <Button
+                    variant="outline-light"
+                    size="sm"
+                    onClick={handleLogout}
+                    className="ms-2"
+                  >
                     Logout
                   </Button>
                 </>

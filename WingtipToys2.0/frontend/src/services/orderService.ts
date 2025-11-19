@@ -1,9 +1,9 @@
-import apiClient from './api';
-import type { Order, CreateOrderRequest } from '../types';
+import apiClient from "./api";
+import type { Order, CreateOrderRequest } from "../types";
 
 export const orderService = {
   async getOrders(): Promise<Order[]> {
-    const response = await apiClient.get<Order[]>('/orders');
+    const response = await apiClient.get<Order[]>("/orders");
     return response.data;
   },
 
@@ -13,7 +13,7 @@ export const orderService = {
   },
 
   async createOrder(data: CreateOrderRequest): Promise<Order> {
-    const response = await apiClient.post<Order>('/orders', data);
+    const response = await apiClient.post<Order>("/orders", data);
     return response.data;
   },
 

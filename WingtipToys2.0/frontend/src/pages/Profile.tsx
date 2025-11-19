@@ -1,5 +1,5 @@
-import { Card } from 'react-bootstrap';
-import { useAuth } from '../contexts/AuthContext';
+import { Card } from "react-bootstrap";
+import { useAuth } from "../contexts/AuthContext";
 
 const Profile = () => {
   const { user } = useAuth();
@@ -14,7 +14,7 @@ const Profile = () => {
         <Card.Body>
           <h5>Account Information</h5>
           <hr />
-          
+
           <div className="mb-3">
             <strong>Email:</strong>
             <p className="mb-0">{user.email}</p>
@@ -36,7 +36,7 @@ const Profile = () => {
 
           <div className="mb-0">
             <strong>Roles:</strong>
-            <p className="mb-0">{user.roles.join(', ')}</p>
+            <p className="mb-0">{user.roles.join(", ")}</p>
           </div>
         </Card.Body>
       </Card>

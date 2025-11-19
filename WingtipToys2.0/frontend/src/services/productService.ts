@@ -1,5 +1,9 @@
-import apiClient from './api';
-import type { Product, CreateProductRequest, UpdateProductRequest } from '../types';
+import apiClient from "./api";
+import type {
+  Product,
+  CreateProductRequest,
+  UpdateProductRequest,
+} from "../types";
 
 export const productService = {
   async getProducts(params?: {
@@ -7,7 +11,7 @@ export const productService = {
     search?: string;
     featured?: boolean;
   }): Promise<Product[]> {
-    const response = await apiClient.get<Product[]>('/products', { params });
+    const response = await apiClient.get<Product[]>("/products", { params });
     return response.data;
   },
 
@@ -17,7 +21,7 @@ export const productService = {
   },
 
   async createProduct(data: CreateProductRequest): Promise<Product> {
-    const response = await apiClient.post<Product>('/products', data);
+    const response = await apiClient.post<Product>("/products", data);
     return response.data;
   },
 

@@ -1,19 +1,19 @@
-import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { Form, Button, Card, Alert } from 'react-bootstrap';
-import { useAuth } from '../contexts/AuthContext';
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import { Form, Button, Card, Alert } from "react-bootstrap";
+import { useAuth } from "../contexts/AuthContext";
 
 const Register = () => {
   const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-    confirmPassword: '',
-    firstName: '',
-    lastName: '',
+    email: "",
+    password: "",
+    confirmPassword: "",
+    firstName: "",
+    lastName: "",
   });
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  
+
   const { register } = useAuth();
   const navigate = useNavigate();
 
@@ -26,10 +26,10 @@ const Register = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError('');
+    setError("");
 
     if (formData.password !== formData.confirmPassword) {
-      setError('Passwords do not match');
+      setError("Passwords do not match");
       return;
     }
 
@@ -37,22 +37,28 @@ const Register = () => {
 
     try {
       await register(formData);
-      navigate('/');
+      navigate("/");
     } catch (err: any) {
-      setError(err.response?.data?.errors?.join(', ') || 'Failed to register. Please try again.');
+      setError(
+        err.response?.data?.errors?.join(", ") ||
+          "Failed to register. Please try again."
+      );
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '60vh' }}>
-      <Card style={{ width: '400px' }}>
+    <div
+      className="d-flex justify-content-center align-items-center"
+      style={{ minHeight: "60vh" }}
+    >
+      <Card style={{ width: "400px" }}>
         <Card.Body>
           <h2 className="text-center mb-4">Register</h2>
-          
+
           {error && <Alert variant="danger">{error}</Alert>}
-          
+
           <Form onSubmit={handleSubmit}>
             <Form.Group className="mb-3">
               <Form.Label>Email</Form.Label>
@@ -113,8 +119,13 @@ const Register = () => {
               />
             </Form.Group>
 
-            <Button variant="primary" type="submit" className="w-100" disabled={isLoading}>
-              {isLoading ? 'Registering...' : 'Register'}
+            <Button
+              variant="primary"
+              type="submit"
+              className="w-100"
+              disabled={isLoading}
+            >
+              {isLoading ? "Registering..." : "Register"}
             </Button>
           </Form>
 

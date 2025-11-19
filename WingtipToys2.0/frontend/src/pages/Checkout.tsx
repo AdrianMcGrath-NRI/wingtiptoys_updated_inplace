@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Row, Col, Card, Form, Button, Alert } from 'react-bootstrap';
-import { useCart } from '../contexts/CartContext';
-import { useAuth } from '../contexts/AuthContext';
-import { orderService } from '../services/orderService';
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Row, Col, Card, Form, Button, Alert } from "react-bootstrap";
+import { useCart } from "../contexts/CartContext";
+import { useAuth } from "../contexts/AuthContext";
+import { orderService } from "../services/orderService";
 
 const Checkout = () => {
   const { cart, clearCart } = useCart();
@@ -11,19 +11,19 @@ const Checkout = () => {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    firstName: user?.firstName || '',
-    lastName: user?.lastName || '',
-    address: '',
-    city: '',
-    state: '',
-    postalCode: '',
-    country: 'USA',
-    phone: '',
-    email: user?.email || '',
+    firstName: user?.firstName || "",
+    lastName: user?.lastName || "",
+    address: "",
+    city: "",
+    state: "",
+    postalCode: "",
+    country: "USA",
+    phone: "",
+    email: user?.email || "",
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
@@ -34,7 +34,7 @@ const Checkout = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError('');
+    setError("");
     setIsSubmitting(true);
 
     try {
@@ -42,7 +42,10 @@ const Checkout = () => {
       await clearCart();
       navigate(`/orders/${order.orderId}`);
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Failed to create order. Please try again.');
+      setError(
+        err.response?.data?.message ||
+          "Failed to create order. Please try again."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -184,7 +187,7 @@ const Checkout = () => {
                   disabled={isSubmitting}
                   className="w-100"
                 >
-                  {isSubmitting ? 'Processing...' : 'Place Order'}
+                  {isSubmitting ? "Processing..." : "Place Order"}
                 </Button>
               </Form>
             </Card.Body>
@@ -196,8 +199,13 @@ const Checkout = () => {
             <Card.Body>
               <h4 className="mb-3">Order Summary</h4>
               {cart.items.map((item) => (
-                <div key={item.itemId} className="d-flex justify-content-between mb-2">
-                  <span>{item.productName} x {item.quantity}</span>
+                <div
+                  key={item.itemId}
+                  className="d-flex justify-content-between mb-2"
+                >
+                  <span>
+                    {item.productName} x {item.quantity}
+                  </span>
                   <span>${item.total.toFixed(2)}</span>
                 </div>
               ))}

@@ -1,6 +1,6 @@
-import { Navigate, Outlet } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
-import { Spinner, Container } from 'react-bootstrap';
+import { Navigate, Outlet } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
+import { Spinner, Container } from "react-bootstrap";
 
 interface ProtectedRouteProps {
   adminOnly?: boolean;
@@ -11,7 +11,10 @@ const ProtectedRoute = ({ adminOnly = false }: ProtectedRouteProps) => {
 
   if (isLoading) {
     return (
-      <Container className="d-flex justify-content-center align-items-center" style={{ minHeight: '400px' }}>
+      <Container
+        className="d-flex justify-content-center align-items-center"
+        style={{ minHeight: "400px" }}
+      >
         <Spinner animation="border" role="status">
           <span className="visually-hidden">Loading...</span>
         </Spinner>

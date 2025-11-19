@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
-import { Row, Col, Card, Button, Spinner, Alert, Form } from 'react-bootstrap';
-import { productService } from '../services/productService';
-import { useCart } from '../contexts/CartContext';
+import { useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { Row, Col, Card, Button, Spinner, Alert, Form } from "react-bootstrap";
+import { productService } from "../services/productService";
+import { useCart } from "../contexts/CartContext";
 
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -11,10 +11,14 @@ const ProductDetail = () => {
   const { addToCart } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [isAdding, setIsAdding] = useState(false);
-  const [successMessage, setSuccessMessage] = useState('');
+  const [successMessage, setSuccessMessage] = useState("");
 
-  const { data: product, isLoading, error } = useQuery({
-    queryKey: ['product', id],
+  const {
+    data: product,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["product", id],
     queryFn: () => productService.getProduct(Number(id)),
     enabled: !!id,
   });
@@ -23,14 +27,14 @@ const ProductDetail = () => {
     if (!product) return;
 
     setIsAdding(true);
-    setSuccessMessage('');
+    setSuccessMessage("");
 
     try {
       await addToCart({ productId: product.productID, quantity });
-      setSuccessMessage('Product added to cart!');
-      setTimeout(() => setSuccessMessage(''), 3000);
+      setSuccessMessage("Product added to cart!");
+      setTimeout(() => setSuccessMessage(""), 3000);
     } catch (error) {
-      console.error('Failed to add to cart:', error);
+      console.error("Failed to add to cart:", error);
     } finally {
       setIsAdding(false);
     }
@@ -48,7 +52,7 @@ const ProductDetail = () => {
     return (
       <Alert variant="danger">
         Product not found
-        <Button variant="link" onClick={() => navigate('/products')}>
+        <Button variant="link" onClick={() => navigate("/products")}>
           Back to Products
         </Button>
       </Alert>
@@ -57,7 +61,11 @@ const ProductDetail = () => {
 
   return (
     <>
-      <Button variant="outline-secondary" onClick={() => navigate(-1)} className="mb-3">
+      <Button
+        variant="outline-secondary"
+        onClick={() => navigate(-1)}
+        className="mb-3"
+      >
         ← Back
       </Button>
 
@@ -65,22 +73,22 @@ const ProductDetail = () => {
         <Col md={6}>
           <Card>
             <Card.Img
-              src={product.imagePath || '/placeholder.png'}
+              src={product.imagePath || "/placeholder.png"}
               alt={product.productName}
-              style={{ height: '400px', objectFit: 'cover' }}
+              style={{ height: "400px", objectFit: "cover" }}
             />
           </Card>
         </Col>
         <Col md={6}>
           <h1>{product.productName}</h1>
           <p className="text-muted">{product.categoryName}</p>
-          <h2 className="text-primary mb-4">${product.unitPrice?.toFixed(2)}</h2>
-          
+          <h2 className="text-primary mb-4">
+            ${product.unitPrice?.toFixed(2)}
+          </h2>
+
           <p>{product.description}</p>
 
-          {successMessage && (
-            <Alert variant="success">{successMessage}</Alert>
-          )}
+          {successMessage && <Alert variant="success">{successMessage}</Alert>}
 
           <Form.Group className="mb-3">
             <Form.Label>Quantity</Form.Label>
@@ -89,7 +97,7 @@ const ProductDetail = () => {
               min="1"
               value={quantity}
               onChange={(e) => setQuantity(Number(e.target.value))}
-              style={{ width: '100px' }}
+              style={{ width: "100px" }}
             />
           </Form.Group>
 
@@ -99,7 +107,7 @@ const ProductDetail = () => {
             onClick={handleAddToCart}
             disabled={isAdding}
           >
-            {isAdding ? 'Adding...' : 'Add to Cart'}
+            {isAdding ? "Adding..." : "Add to Cart"}
           </Button>
         </Col>
       </Row>

@@ -1,14 +1,27 @@
-import { useParams, useNavigate } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
-import { Card, Table, Badge, Spinner, Alert, Button, Row, Col } from 'react-bootstrap';
-import { orderService } from '../services/orderService';
+import { useParams, useNavigate } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import {
+  Card,
+  Table,
+  Badge,
+  Spinner,
+  Alert,
+  Button,
+  Row,
+  Col,
+} from "react-bootstrap";
+import { orderService } from "../services/orderService";
 
 const OrderDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
-  const { data: order, isLoading, error } = useQuery({
-    queryKey: ['order', id],
+  const {
+    data: order,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["order", id],
     queryFn: () => orderService.getOrder(Number(id)),
     enabled: !!id,
   });
@@ -25,7 +38,7 @@ const OrderDetail = () => {
     return (
       <Alert variant="danger">
         Order not found
-        <Button variant="link" onClick={() => navigate('/orders')}>
+        <Button variant="link" onClick={() => navigate("/orders")}>
           Back to Orders
         </Button>
       </Alert>
@@ -34,7 +47,11 @@ const OrderDetail = () => {
 
   return (
     <>
-      <Button variant="outline-secondary" onClick={() => navigate('/orders')} className="mb-3">
+      <Button
+        variant="outline-secondary"
+        onClick={() => navigate("/orders")}
+        className="mb-3"
+      >
         ← Back to Orders
       </Button>
 
@@ -83,16 +100,21 @@ const OrderDetail = () => {
           <Card className="mb-3">
             <Card.Body>
               <h5>Order Status</h5>
-              <Badge bg={order.hasBeenShipped ? 'success' : 'warning'} className="mb-3">
-                {order.hasBeenShipped ? 'Shipped' : 'Processing'}
+              <Badge
+                bg={order.hasBeenShipped ? "success" : "warning"}
+                className="mb-3"
+              >
+                {order.hasBeenShipped ? "Shipped" : "Processing"}
               </Badge>
               <p className="mb-1">
-                <small className="text-muted">Order Date:</small><br />
+                <small className="text-muted">Order Date:</small>
+                <br />
                 {new Date(order.orderDate).toLocaleString()}
               </p>
               {order.paymentTransactionId && (
                 <p className="mb-0">
-                  <small className="text-muted">Transaction ID:</small><br />
+                  <small className="text-muted">Transaction ID:</small>
+                  <br />
                   {order.paymentTransactionId}
                 </p>
               )}
@@ -103,9 +125,12 @@ const OrderDetail = () => {
             <Card.Body>
               <h5>Shipping Address</h5>
               <p className="mb-0">
-                {order.firstName} {order.lastName}<br />
-                {order.address}<br />
-                {order.city}, {order.state} {order.postalCode}<br />
+                {order.firstName} {order.lastName}
+                <br />
+                {order.address}
+                <br />
+                {order.city}, {order.state} {order.postalCode}
+                <br />
                 {order.country}
               </p>
               {order.phone && (

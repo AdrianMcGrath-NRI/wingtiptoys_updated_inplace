@@ -1,11 +1,15 @@
-import { useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
-import { Card, Table, Badge, Spinner, Alert, Button } from 'react-bootstrap';
-import { orderService } from '../services/orderService';
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { Card, Table, Badge, Spinner, Alert, Button } from "react-bootstrap";
+import { orderService } from "../services/orderService";
 
 const Orders = () => {
-  const { data: orders, isLoading, error } = useQuery({
-    queryKey: ['orders'],
+  const {
+    data: orders,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["orders"],
     queryFn: orderService.getOrders,
   });
 
@@ -60,8 +64,8 @@ const Orders = () => {
                   <td>{order.orderDetails.length} items</td>
                   <td>${order.total.toFixed(2)}</td>
                   <td>
-                    <Badge bg={order.hasBeenShipped ? 'success' : 'warning'}>
-                      {order.hasBeenShipped ? 'Shipped' : 'Processing'}
+                    <Badge bg={order.hasBeenShipped ? "success" : "warning"}>
+                      {order.hasBeenShipped ? "Shipped" : "Processing"}
                     </Badge>
                   </td>
                   <td>

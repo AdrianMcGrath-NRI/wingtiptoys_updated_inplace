@@ -1,25 +1,32 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
-import { Row, Col, Card, Button, Spinner, Alert, Form } from 'react-bootstrap';
-import { productService } from '../services/productService';
-import { categoryService } from '../services/categoryService';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { Row, Col, Card, Button, Spinner, Alert, Form } from "react-bootstrap";
+import { productService } from "../services/productService";
+import { categoryService } from "../services/categoryService";
 
 const Products = () => {
-  const [selectedCategory, setSelectedCategory] = useState<number | undefined>();
-  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<
+    number | undefined
+  >();
+  const [searchTerm, setSearchTerm] = useState("");
 
   const { data: categories } = useQuery({
-    queryKey: ['categories'],
+    queryKey: ["categories"],
     queryFn: categoryService.getCategories,
   });
 
-  const { data: products, isLoading, error } = useQuery({
-    queryKey: ['products', selectedCategory, searchTerm],
-    queryFn: () => productService.getProducts({
-      categoryId: selectedCategory,
-      search: searchTerm || undefined,
-    }),
+  const {
+    data: products,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["products", selectedCategory, searchTerm],
+    queryFn: () =>
+      productService.getProducts({
+        categoryId: selectedCategory,
+        search: searchTerm || undefined,
+      }),
   });
 
   const handleSearch = (e: React.FormEvent) => {
@@ -55,8 +62,12 @@ const Products = () => {
         </Col>
         <Col md={4}>
           <Form.Select
-            value={selectedCategory || ''}
-            onChange={(e) => setSelectedCategory(e.target.value ? Number(e.target.value) : undefined)}
+            value={selectedCategory || ""}
+            onChange={(e) =>
+              setSelectedCategory(
+                e.target.value ? Number(e.target.value) : undefined
+              )
+            }
           >
             <option value="">All Categories</option>
             {categories?.map((category) => (
@@ -75,16 +86,18 @@ const Products = () => {
               <Card>
                 <Card.Img
                   variant="top"
-                  src={product.imagePath || '/placeholder.png'}
+                  src={product.imagePath || "/placeholder.png"}
                   alt={product.productName}
-                  style={{ height: '200px', objectFit: 'cover' }}
+                  style={{ height: "200px", objectFit: "cover" }}
                 />
                 <Card.Body>
                   <Card.Title>{product.productName}</Card.Title>
-                  <Card.Text className="text-muted">{product.categoryName}</Card.Text>
+                  <Card.Text className="text-muted">
+                    {product.categoryName}
+                  </Card.Text>
                   <Card.Text>
                     {product.description.substring(0, 100)}
-                    {product.description.length > 100 && '...'}
+                    {product.description.length > 100 && "..."}
                   </Card.Text>
                   <div className="d-flex justify-content-between align-items-center">
                     <h5 className="mb-0">${product.unitPrice?.toFixed(2)}</h5>
@@ -98,7 +111,9 @@ const Products = () => {
           ))
         ) : (
           <Col>
-            <Alert variant="info">No products found matching your criteria.</Alert>
+            <Alert variant="info">
+              No products found matching your criteria.
+            </Alert>
           </Col>
         )}
       </Row>
